@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Flowers For You 🌹</title>
+
+<style>
+
+body{
+margin:0;
+background:linear-gradient(45deg,#ff0066,#000000);
+overflow:hidden;
+color:white;
+text-align:center;
+font-family:Poppins;
+}
+
+.message{
+margin-top:20%;
+font-size:50px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 50px #ff0066;}
+}
+
+.flower{
+position:absolute;
+font-size:30px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+from{transform:translateY(-10vh);}
+to{transform:translateY(110vh);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="message">
+These Flowers Are For You Muqaddas 🌹
+</div>
+
+<script>
+
+setInterval(()=>{
+
+let flower=document.createElement("div");
+
+flower.innerHTML="🌸";
+
+flower.className="flower";
+
+flower.style.left=Math.random()*100+"vw";
+
+flower.style.animationDuration=(Math.random()*5+5)+"s";
+
+document.body.appendChild(flower);
+
+},200);
+
+setTimeout(()=>{
+
+window.location="page4.html";
+
+},5000);
+
+</script>
+
+</body>
+</html>
