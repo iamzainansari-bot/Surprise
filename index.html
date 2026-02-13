@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Muqaddas Javed ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+background:black;
+font-family:Poppins;
+color:white;
+text-align:center;
+}
+
+/* Background particles */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* Main title */
+
+.title{
+margin-top:15%;
+font-size:70px;
+font-family:Pacifico;
+background:linear-gradient(45deg,#ff0066,#ff99cc,#ffffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{filter:drop-shadow(0 0 10px #ff0066);}
+to{filter:drop-shadow(0 0 40px #ff99cc);}
+}
+
+/* typing text */
+
+.typing{
+font-size:30px;
+margin-top:20px;
+height:40px;
+}
+
+/* button */
+
+.btn{
+margin-top:40px;
+padding:20px 50px;
+font-size:25px;
+border-radius:50px;
+border:none;
+background:linear-gradient(45deg,#ff0066,#ff99cc);
+color:white;
+cursor:pointer;
+box-shadow:0 0 30px #ff0066;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.2);
+box-shadow:0 0 60px #ff99cc;
+}
+
+/* floating hearts */
+
+.heart{
+position:absolute;
+color:#ff4d88;
+font-size:30px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+/* flowers */
+
+.flower{
+position:absolute;
+font-size:30px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+from{transform:translateY(-10vh);}
+to{transform:translateY(110vh);}
+}
+
+/* teddy */
+
+.teddy{
+position:absolute;
+font-size:60px;
+animation:moveTeddy 10s linear infinite;
+}
+
+@keyframes moveTeddy{
+0%{left:-10%;top:70%;}
+50%{left:50%;top:60%;}
+100%{left:110%;top:70%;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+
+<canvas id="canvas"></canvas>
+
+<div class="title">
+Muqaddas Javed ❤️
+</div>
+
+<div class="typing" id="typing"></div>
+
+<button class="btn" onclick="nextPage()">
+Enter Your Surprise 💖
+</button>
+
+<script>
+
+/* typing animation */
+
+var text="You are my Bestie Forever 🌹 From Zain Ul Abideen 💌";
+var i=0;
+
+function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,60);
+}
+}
+
+typing();
+
+/* floating hearts */
+
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.className="heart";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*30+20)+"px";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},300);
+
+/* flower rain */
+
+setInterval(()=>{
+let flower=document.createElement("div");
+flower.innerHTML="🌸";
+flower.className="flower";
+flower.style.left=Math.random()*100+"vw";
+flower.style.animationDuration=(Math.random()*5+5)+"s";
+document.body.appendChild(flower);
+
+setTimeout(()=>flower.remove(),10000);
+
+},500);
+
+/* teddy animation */
+
+setInterval(()=>{
+let teddy=document.createElement("div");
+teddy.innerHTML="🧸";
+teddy.className="teddy";
+document.body.appendChild(teddy);
+
+setTimeout(()=>teddy.remove(),10000);
+
+},8000);
+
+/* heart explosion click */
+
+document.addEventListener("click",function(e){
+
+for(let i=0;i<20;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💖";
+
+heart.style.position="absolute";
+
+heart.style.left=e.clientX+"px";
+
+heart.style.top=e.clientY+"px";
+
+heart.style.fontSize="30px";
+
+heart.style.transition="1s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.style.left=(e.clientX+Math.random()*200-100)+"px";
+heart.style.top=(e.clientY+Math.random()*200-100)+"px";
+heart.style.opacity=0;
+},10);
+
+setTimeout(()=>heart.remove(),1000);
+
+}
+
+});
+
+/* particles background */
+
+var canvas=document.getElementById("canvas");
+var ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+var particles=[];
+
+for(let i=0;i<100;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2+1,
+});
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="white";
+
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+
+p.y+=0.5;
+if(p.y>canvas.height)p.y=0;
+
+});
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+/* next page */
+
+function nextPage(){
+window.location="page2.html";
+}
+
+</script>
+
+</body>
+</html>
