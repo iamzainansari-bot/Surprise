@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gift For You 🎁</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+font-family:Poppins;
+flex-direction:column;
+overflow:hidden;
+}
+
+/* gift box */
+
+.gift{
+font-size:120px;
+cursor:pointer;
+animation:shake 1s infinite;
+}
+
+@keyframes shake{
+0%{transform:rotate(0deg);}
+25%{transform:rotate(5deg);}
+50%{transform:rotate(0deg);}
+75%{transform:rotate(-5deg);}
+100%{transform:rotate(0deg);}
+}
+
+.text{
+font-size:30px;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<div class="text">Click to Open Your Gift 💖</div>
+
+<script>
+
+function openGift(){
+
+document.body.innerHTML="";
+
+for(let i=0;i<50;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💖";
+
+heart.style.position="absolute";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.top=Math.random()*100+"vh";
+
+heart.style.fontSize="40px";
+
+document.body.appendChild(heart);
+
+}
+
+setTimeout(()=>{
+
+window.location="page3.html";
+
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>
